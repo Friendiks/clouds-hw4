@@ -1,0 +1,15 @@
+[Unit]
+Description=HW4 HTTP backend
+After=network.target
+
+[Service]
+Type=simple
+User=nobody
+Environment=INSTANCE_NAME=${instance_name}
+Environment=PORT=8080
+ExecStart=/usr/bin/python3 /opt/hw4/server.py
+Restart=on-failure
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
